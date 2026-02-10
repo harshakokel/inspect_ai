@@ -80,6 +80,7 @@ class OpenAICompatibleAPI(ModelAPI):
         # compute api key
         service_env_name = self.service.upper().replace("-", "_")
         api_key_var = f"{service_env_name}_API_KEY"
+        config.extra_headers = {'RITS_API_KEY': os.environ.get('RITS_API_KEY', None)}
 
         super().__init__(
             model_name=model_name,
